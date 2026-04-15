@@ -201,5 +201,16 @@ window.addEventListener('load', () => {
     document.body.style.opacity = '1';
 });
 
+// Make project cards clickable
+document.querySelectorAll('.project-card').forEach(card => {
+    const url = card.getAttribute('data-url');
+    if (url) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+            window.open(url, '_blank');
+        });
+    }
+});
+
 // Initialize
 console.log('Portfolio loaded successfully!');
